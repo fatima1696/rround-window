@@ -28,7 +28,7 @@ jobs:
         run: npm install
 
       - name: Render MP4 video
-        run: npx remotion render src/index.ts "${{ github.event.inputs.composition_id || 'Short' }}" out/video.mp4 --codec=h264
+        run: npx remotion render src/index.ts "${{ github.event.inputs.composition_id || 'Short' }}" out/video.mp4 --codec=h264 --gl=angle
 
       - name: Upload rendered video artifact
         uses: actions/upload-artifact@v4
