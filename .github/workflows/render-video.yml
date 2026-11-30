@@ -14,9 +14,6 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: short-studio
 
     steps:
       - name: Checkout repository
@@ -26,11 +23,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
-          cache-dependency-path: short-studio/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
       - name: Render MP4 video
         run: npx remotion render "${{ github.event.inputs.composition_id || 'Main' }}" out/video.mp4 --codec=h264
@@ -39,5 +34,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: rendered-video
-          path: short-studio/out/video.mp4
+          path: out/video.mp4
           retention-days: 7
